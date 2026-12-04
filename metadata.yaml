@@ -1,5 +1,5 @@
 homepage: "https://taggrs.io/"
-documentation: "https://support.taggrs.io"
+documentation: "https://taggrs.io/docs/server-side-tracking/poas-tracking-connector"
 versions:
   # Latest version
   - sha: 04f866b2b82731df06e166314c9905bb9f589e1f

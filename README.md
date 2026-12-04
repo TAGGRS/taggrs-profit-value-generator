@@ -3,6 +3,8 @@
 A Google Tag Manager variable template that returns the profit value of a transaction, based on product level data from a connected product feed trough TAGGRS.
  
 Use it as the value input for Profit tracking (POAS) reporting and bidding, instead of sending revenue.
+
+For the full setup, including preparing the product feed and adding it in TAGGRS, see the [POAS Tracking Connector documentation](https://taggrs.io/docs/server-side-tracking/poas-tracking-connector).
  
 ## What it does
  
