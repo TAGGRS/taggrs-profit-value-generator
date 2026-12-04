@@ -21,6 +21,7 @@ The variable matches each item in the ecommerce event against the product feed c
 | API Secret | Yes | Generated in the profit tracking tool in your TAGGRS dashboard |
 | Event names | Yes | Comma separated list of event names to calculate the profit value on, e.g. `purchase, add_to_cart`. Defaults to `purchase`. Returns `undefined` for all other events |
 | Items | Yes | The items array of the purchase. Reads from the event data automatically when left empty |
+| Item ID property | No | The property of each item that is sent as `item_id`. Defaults to `item_id`. Change it when the ID in your items array differs from the ID in your product feed, e.g. `sku` or `item_variant`. Items without this property fall back to `item_id` (or `id` / `sku`), so they still appear as unmatched instead of being dropped |
 | Currency | No | The currency of the transaction. Reads from the event data automatically when left empty |
 | Transaction ID | Yes | The unique identifier of the transaction. Reads from the event data automatically when left empty |
  
