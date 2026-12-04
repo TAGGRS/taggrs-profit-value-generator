@@ -2,7 +2,7 @@ homepage: "https://taggrs.io/"
 documentation: "https://support.taggrs.io"
 versions:
   # Latest version
-  - sha: d09a423d10824813c89bda930958a230688f8297
+  - sha: 4d49f4fb91b19b5e2a72d5983e08f40ae51766e3
     changeNotes: Added the Item ID property setting to choose which item property is sent as item_id, for when the IDs in your items array differ from your product feed. Defaults to item_id.
   # Older versions
   - sha: 04f866b2b82731df06e166314c9905bb9f589e1f
