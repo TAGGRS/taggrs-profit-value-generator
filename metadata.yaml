@@ -2,9 +2,11 @@ homepage: "https://taggrs.io/"
 documentation: "https://taggrs.io/docs/server-side-tracking/poas-tracking-connector"
 versions:
   # Latest version
+  - sha: 4d49f4fb91b19b5e2a72d5983e08f40ae51766e3
+    changeNotes: Added the Item ID property setting to choose which item property is sent as item_id, for when the IDs in your items array differ from your product feed. Defaults to item_id.
+  # Older versions
   - sha: 04f866b2b82731df06e166314c9905bb9f589e1f
     changeNotes: Fixed the Transaction ID field being ignored. Transaction and item IDs are now sent as strings. Removed the Tax field, following the GA4 spec that excludes VAT, and the unused Shipping field.
-  # Older versions
   - sha: 1a39f5e4da268be6d1231d96c0a6f6d57f6ec3e8
     changeNotes: Added Event names setting. The profit value is now only calculated on purchase by default. Add other event names to keep calculating on them.
   - sha: aec21658f2159d3c85586e25d47814321862afa9
