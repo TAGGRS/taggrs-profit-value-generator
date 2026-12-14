@@ -74,6 +74,14 @@ ___TEMPLATE_PARAMETERS___
       },
       {
         "type": "TEXT",
+        "name": "itemIdKey",
+        "displayName": "Item ID property",
+        "simpleValueType": true,
+        "defaultValue": "item_id",
+        "help": "The property of each item that is sent as item_id. Change this when the ID in your items array differs from the ID in your product feed, e.g. sku or item_variant. Items without this property fall back to item_id. Defaults to item_id."
+      },
+      {
+        "type": "TEXT",
         "name": "currency",
         "displayName": "Currency",
         "simpleValueType": true
@@ -143,12 +151,23 @@ if (getType(rawItems) !== 'array' || rawItems.length === 0) {
   return undefined;
 }
 
+// The item property sent as item_id, for when the ID in the items array
+// differs from the ID in the product feed. Items without that property fall
+// back to item_id, so they still show up in unmatched_item_ids.
+const itemIdKey = makeString(data.itemIdKey || 'item_id').trim() || 'item_id';
+let fallbackCount = 0;
+
 const items = [];
 for (let i = 0; i < rawItems.length; i++) {
   const src = rawItems[i];
 
   if (getType(src) === 'object') {
-    const itemId = src.item_id || src.id || src.sku;
+    const mappedId = src[itemIdKey];
+    const itemId = mappedId || src.item_id || src.id || src.sku;
+
+    if (!mappedId && itemId) {
+      fallbackCount++;
+    }
 
     if (itemId) {
       const price = makeNumber(src.price);
@@ -168,6 +187,10 @@ for (let i = 0; i < rawItems.length; i++) {
 if (items.length === 0) {
   logToConsole('TAGGRS - Error: Items array contained no usable item_id values.');
   return undefined;
+}
+
+if (itemIdKey !== 'item_id' && fallbackCount > 0) {
+  logToConsole('TAGGRS - Warning: ' + fallbackCount + ' item(s) have no "' + itemIdKey + '" property, fell back to item_id.');
 }
 
 // ---- Build the payload -----------------------------------------------------
